@@ -16,7 +16,7 @@ ARIES is a Multi Sequence Alignment (MSA) algorithm. The authors combine embeddi
 
 Focus of this reproduction project is the performance of the **ARIES** framework, as provided in the [ARIES GitHub](https://github.com/Singh-Lab/ARIES), against the **MUSCLE** MSA algorithm on the **BAliBASE 3.0** dataset. More on BAliBASE you can find [here](data.md). Primary evaluation metric as defined in the paper in Appendix C, is the Sum-of-Pairs (SP) score which is subject of this reproduction.
 
-<br>![Fig. 3 - ARIES performance](<documentation/images/Screenshot 2026-Oct_paper_repro ARIES outperforms.jpg>)
+<br>![Fig. 3 - ARIES performance](<documentation/images/Screenshot 2026_paper_repro ARIES outperforms.jpg>)
 
 *Source: Screenshot from Fig. 3 in the assigned paper (Hoang et al., 2026), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
@@ -25,8 +25,34 @@ Focus of this reproduction project is the performance of the **ARIES** framework
 Investigation of the paper's claim that ARIES outperforms the MUSCLE algorithm, the best performing algorithm on [BAliBASE 3.0](data.md) dataset in subset RV11 (low sequence identity). Primary target is to reproduce the SP score advantage of ARIES in subset RV11. Secondary target is to reproduce the SP score advantage in BAliBASE over all alignments.
 
 
+---
+
+SP score from ARIES paper, page 36 (S1):
 
 
+Let $\mathcal{R}$ be the set of tuples $(i,j,u,v)$ specifying that residue $u$ of sequence $i$ aligns with residue $v$ in sequence $j$ in the reference alignment, and let $\mathcal{P}$ be the corresponding set for the predicted alignment.
+
+
+
+$$
+\mathrm{SP}(\mathcal{P}, \mathcal{R})
+\triangleq
+\frac{
+\displaystyle\sum\limits_{(i,j,u,v)\in\mathcal{P}}
+\mathbb{1}\left[(i,j,u,v)\in\mathcal{R}\right]
+}{
+|\mathcal{R}|
+}
+$$
+
+
+
+The indicator function $\mathbb{1}[\cdot]$ equals $1$ if the condition is true and $0$ otherwise. In this case, it checks whether a residue pair in the predicted alignment $\mathcal{P}$ is also present in the reference alignment $\mathcal{R}$.
+
+
+---
+
+</br>
    Numerical Reference Results (BAliBASE 3.0)
 
 | Dataset | ARIES Mean SP | MUSCLE Mean SP | ARIES advantage (ΔSP) |
@@ -54,23 +80,38 @@ Investigation of the paper's claim that ARIES outperforms the MUSCLE algorithm, 
 Investigation whether the reproduction supports the paper's claim that ARIES outperforms MUSCLE in terms of SP score.
 - Primary Hypothesis (BAliBASE RV11):
 
-  H<sub>0</sub> : ARIES does not achieve a higher mean SP score than MUSCLE on the BAliBASE RV11 subset
+  H<sub>0</sub> : ARIES does not achieve higher SP scores than MUSCLE on the BAliBASE RV11 subset
   
-  H<sub>1</sub> : ARIES achieves a higher mean SP score than MUSCLE on the BAliBASE RV11 subset.
+  H<sub>1</sub> : ARIES achieves higher SP scores than MUSCLE on the BAliBASE RV11 subset.
   
 
 - Secondary Hypothesis (Overall BAliBASE):
 
-  H<sub>0</sub> : ARIES does not achieve a higher mean SP score than MUSCLE across all 218 BAliBASE alignments.
+  H<sub>0</sub> : ARIES does not achieve higher SP scores than MUSCLE across all 218 BAliBASE alignments.
 
   
-  H<sub>1</sub> : ARIES achieves a higher mean SP score than MUSCLE across all 218 BAliBASE alignments.
+  H<sub>1</sub> : ARIES achieves higher SP scores than MUSCLE across all 218 BAliBASE alignments.
 
 <u>Criteria of Scientific Support:</u>
 
-The paper's claim is considered supported if ARIES achieves a higher reproduced mean SP score than MUSCLE (ΔSP > 0) and the advantage is statistically significant.
+For each reproduction target, the paper's claim is considered supported if both of the following criteria are met:
 
-Statistical significance is assessed using a one-sided paired Wilcoxon signed-rank test, with a significance level of α = 0.05.
+- ARIES achieves a higher reproduced mean SP score than MUSCLE (ΔSP > 0).
+- The one-sided paired Wilcoxon signed-rank test yields a statistically significant result (p-value < 0.05).
+
+Both hypotheses are evaluated separately at a significance level of α = 0.05. No multiple testing correction is applied, and the reported p-values are unadjusted.
+
+
+
+---
+
+## Reproduction Results are available [here](results.md).</br>
+
+---
+
+
+
+
 
 
  ### ARIES Software Installation and Hardware Specifications
@@ -97,10 +138,10 @@ For reproduction the **environment.yml** of the official ARIES GitHub is activat
 | primary subset | RV11 | 38 reference alignments |
 | evaluation metric | SP score | evaluated against reference data |
 
-<br>A GitHub clone of the ARIES repository is used. The currently available scripts and datasets were the foundation for the scientific work of the assigned paper released on Oct. 1, 2026, as the authors confirmed.
+<br>A GitHub clone of the ARIES repository is used. The currently available scripts and datasets were the foundation for the scientific work of the assigned paper released on Nov. 13, 2026, as the authors confirmed.
 
 
-<br>**Required Hardware Specification for Reproduction**
+<br>**Hardware Specification for Reproduction**
 
 - Linux workstation
 - CPU: Intel Xeon W3-2435 (16 logical cores)
@@ -120,8 +161,3 @@ For reproduction the **environment.yml** of the official ARIES GitHub is activat
 **MUSCLE Paper:** Edgar, R. C. (2022). *Muscle5: High-accuracy alignment ensembles enable unbiased assessments of sequence homology and phylogeny.* Nature Communications, 13, 6968. [DOI: 10.1038/s41467-022-34630-w](https://doi.org/10.1038/s41467-022-34630-w)
 
 **MUSCLE Repository:** [https://github.com/rcedgar/muscle/releases/tag/v5.1](https://github.com/rcedgar/muscle/releases/tag/v5.1)
-
-
-
-
-
