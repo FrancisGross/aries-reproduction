@@ -101,20 +101,7 @@ For each reproduction target, the paper's claim is considered supported if both 
 
 Both hypotheses are evaluated separately at a significance level of α = 0.05. No multiple testing correction is applied, and the reported p-values are unadjusted.
 
-
-
----
-
-## Reproduction Results are available [here](results.md).</br>
-
----
-
-
-
-
-
-
- ### ARIES Software Installation and Hardware Specifications
+ ### ARIES Parameter Settings and Hardware Specifications for Reproduction
 
 Installation intsructions and hardware requirements, ARIES python Scripts, datasets, CLI commands for running ARIES, default parameter settings and furhter information is available on the [ARIES GitHub](https://github.com/Singh-Lab/ARIES). 
 
@@ -148,6 +135,24 @@ For reproduction the **environment.yml** of the official ARIES GitHub is activat
 - RAM: 64 GB
 - GPU: NVIDIA RTX 4500 Ada (24 GB VRAM)
 - Storage: Shared SSD (up to 400 GB, subject to availability and usage by other users)
+
+---
+
+## Reproduction Results are available [here](results.md).</br>
+
+---
+
+
+
+
+
+
+
+
+
+
+
+## Installation Instructions
 
 <br>**Detailed quickstart instructions for installation and software running is available in [installation.md](installation.md).**
 
