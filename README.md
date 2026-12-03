@@ -138,24 +138,16 @@ For reproduction the **environment.yml** of the official ARIES GitHub is activat
 
 ---
 
-## Reproduction Results are available [here](results.md).</br>
-
----
-
-
-
-
-
-
-
+## Reproduction Results are available [here](results.md).
 
 
 
 
 ## Installation Instructions
 
-<br>**Detailed quickstart instructions for installation and software running is available in [installation.md](installation.md).**
+**Detailed quickstart instructions for installation and software running is available in [installation.md](installation.md).**
 
+---
 
 ## References
 
