@@ -114,12 +114,12 @@ For reproduction the **environment.yml** of the official ARIES GitHub is activat
 
 | Parameter | Setting | Description |
 |---|---|---|
-| PLM | ESM-2 (650M parameters) | Pretrained transformer model |
-| embedding layers | last ℓ = 9 layers  | Layers used for concatinating residue representations |
-| window span (w) | 9 | Window size for alignment scoring |
-|reciprocal weight (λ) | 400 | Controls the strength of reciprocal reinforcement to reward mutually consistent residue correspondences |
-| star alignment template | top ⌈ln N ⌉ medoids | Number of selected template sequences for N input sequences |
-| long-sequence handling | tiling for sequences > 1022 residues | Enables processing sequences exceeding the model's input limit |
+| PLM | ESM-2, 650M parameters (default) | Pretrained transformer model |
+| embedding layers | last ℓ = 9 layers (default)  | Layers used for concatinating residue representations |
+| window span (w) | -w 9 | Window size for alignment scoring |
+|reciprocal weight (λ) | -r 400 | Controls the strength of reciprocal reinforcement to reward mutually consistent residue correspondences |
+| star alignment template | top ⌈ln N ⌉ medoids (default) | Number of selected template sequences for N input sequences |
+| long-sequence handling | --maxlen 8000 (tiling for sequences > 1022 residues) | Enables processing sequences exceeding the model's input limit |
 | MUSCLE 5.1 settings | default parameters | Baseline alignment algorithm |
 | benchmark dataset | BAliBASE 3.0 | 218 reference alignments |
 | primary subset | RV11 | 38 reference alignments |
